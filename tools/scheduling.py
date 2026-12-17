@@ -1,5 +1,7 @@
+import os
 from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
+from channels.email_service import send_real_email
 from db.models import FollowUp, Lead, SimulatedInbox
 
 
@@ -69,26 +71,41 @@ def schedule_callback_or_demo(
     )
     db.add(followup_record)
 
+    customer_subject = f"Confirmed: Zoho CRM Demo for {lead.company or lead.name}"
+    email_delivery = None
+    if delivery_channel == "email":
+        email_delivery = send_real_email(lead.email, customer_subject, confirmation_text)
+        status_tag = "SENT" if email_delivery["sent_real_email"] else "LOGGED"
+        logged_subject = f"[{status_tag}] {customer_subject}"
+    else:
+        logged_subject = customer_subject
+
     db.add(
         SimulatedInbox(
             lead_id=lead.id,
             inbox_type=delivery_channel,
-            subject=f"Confirmed: Zoho CRM Demo for {lead.company or lead.name}",
+            subject=logged_subject,
             body=confirmation_text,
             created_at=utcnow(),
         )
     )
 
+    manager_subject = f"Conversion Event: Demo Scheduled - {lead.name} ({lead.company or 'SMB'})"
+    manager_body = (
+        f"Lead #{lead.id} ({lead.name}, {lead.email}) booked a demo/callback via {delivery_channel}.\n"
+        f"Seats: {lead.team_size or 'TBD'} | Recommended Plan: {lead.recommended_plan or 'TBD'}\n"
+        f"Notes: {notes or 'N/A'}"
+    )
+    manager_email = os.getenv("MANAGER_EMAIL", "").strip()
+    if manager_email:
+        send_real_email(manager_email, manager_subject, manager_body)
+
     db.add(
         SimulatedInbox(
             lead_id=lead.id,
             inbox_type="manager",
-            subject=f"Conversion Event: Demo Scheduled - {lead.name} ({lead.company or 'SMB'})",
-            body=(
-                f"Lead #{lead.id} ({lead.name}, {lead.email}) booked a demo/callback via {delivery_channel}.\n"
-                f"Seats: {lead.team_size or 'TBD'} | Recommended Plan: {lead.recommended_plan or 'TBD'}\n"
-                f"Notes: {notes or 'N/A'}"
-            ),
+            subject=manager_subject,
+            body=manager_body,
             created_at=utcnow(),
         )
     )
@@ -105,4 +122,5 @@ def schedule_callback_or_demo(
         "scheduled_at": scheduled_dt.isoformat(),
         "channel": delivery_channel,
         "confirmation_sent_to_inbox": delivery_channel,
+        "email_delivery": email_delivery,
     }

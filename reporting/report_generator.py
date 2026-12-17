@@ -1,7 +1,9 @@
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from sqlalchemy.orm import Session
+from channels.email_service import send_real_email
 from db.models import Report, SimulatedInbox
 from reporting.analytics import compute_bi_metrics
 
@@ -118,11 +120,19 @@ def generate_daily_report(db: Session) -> dict:
     )
     db.add(report)
 
+    manager_subject = f"Daily Sales Management Report ({report_date})"
+    manager_email = os.getenv("MANAGER_EMAIL", "").strip()
+    manager_email_delivery = (
+        send_real_email(manager_email, manager_subject, markdown_content)
+        if manager_email
+        else None
+    )
+
     db.add(
         SimulatedInbox(
             lead_id=None,
             inbox_type="manager",
-            subject=f"Daily Sales Management Report ({report_date})",
+            subject=manager_subject,
             body=markdown_content,
             created_at=now,
         )
@@ -138,4 +148,5 @@ def generate_daily_report(db: Session) -> dict:
         "metrics": metrics,
         "markdown_content": markdown_content,
         "delivered_to_manager_inbox": True,
+        "manager_email_delivery": manager_email_delivery,
     }

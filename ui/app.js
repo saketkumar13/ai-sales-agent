@@ -44,9 +44,14 @@ async function loadHealth() {
   try {
     const h = await api("/api/health");
     const gEl = document.getElementById("health-gemini");
+    const eEl = document.getElementById("health-email");
     const qEl = document.getElementById("health-groq");
     gEl.textContent = h.gemini_configured ? "Gemini: Ready" : "Gemini: Missing Key";
     gEl.className = "pill " + (h.gemini_configured ? "pill-ok" : "pill-warn");
+    if (eEl) {
+      eEl.textContent = h.smtp_configured ? `Email: Ready (${h.smtp_from})` : "Email: Setup SMTP";
+      eEl.className = "pill " + (h.smtp_configured ? "pill-ok" : "pill-warn");
+    }
     qEl.textContent = h.groq_configured ? "Groq: Ready" : "Groq: Missing Key";
     qEl.className = "pill " + (h.groq_configured ? "pill-ok" : "pill-warn");
   } catch (e) {

@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from agent.orchestrator import process_chat_turn, trigger_proactive_outreach
 from agent.rag import reindex_knowledge_base
 from agent.scorer import compute_hybrid_score, recommend_plan_from_db
+from channels.email_service import get_email_config_status, send_real_email
 from db.models import (
     Addon,
     CompetitorDoc,
@@ -115,6 +116,12 @@ class FlagResolvePayload(BaseModel):
     simulate_gemini_failure: bool = False
 
 
+class TestEmailPayload(BaseModel):
+    to_email: str
+    subject: str = "Zoho CRM India AI Sales Agent - SMTP Test"
+    body: str = "This is a test email from your Zoho CRM India AI Sales Agent."
+
+
 @app.get("/")
 def serve_home():
     return FileResponse(str(UI_DIR / "index.html"))
@@ -124,11 +131,18 @@ def serve_home():
 def health_check():
     gemini_set = bool(os.getenv("GEMINI_API_KEY", "").strip()) and os.getenv("GEMINI_API_KEY") != "your_gemini_api_key_here"
     groq_set = bool(os.getenv("GROQ_API_KEY", "").strip()) and os.getenv("GROQ_API_KEY") != "your_groq_api_key_here"
+    email_status = get_email_config_status()
     return {
         "status": "ok",
         "gemini_configured": gemini_set,
         "groq_configured": groq_set,
+        **email_status,
     }
+
+
+@app.post("/api/email/test")
+def test_real_email(payload: TestEmailPayload):
+    return send_real_email(payload.to_email, payload.subject, payload.body)
 
 
 @app.get("/api/leads")

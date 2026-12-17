@@ -1,5 +1,7 @@
+import os
 from datetime import datetime, timezone
 from sqlalchemy.orm import Session
+from channels.email_service import send_real_email
 from db.models import Escalation, Lead, SimulatedInbox
 
 
@@ -27,18 +29,23 @@ def escalate_to_human(
     db.add(escalation)
 
     lead_label = f"{lead.name} ({lead.company or 'Prospect'})"
+    subject = f"Human AE Escalation: {lead_label} - {reason}"
+    body = (
+        f"Lead ID: {lead.id}\n"
+        f"Contact: {lead.name} | {lead.email} | {lead.phone or 'N/A'}\n"
+        f"Team Size: {lead.team_size or 'Unknown'} | Stage: {lead.stage}\n"
+        f"Recommended Plan: {lead.recommended_plan or 'TBD'}\n"
+        f"Reason: {reason}\n\n"
+        f"Context Summary:\n{summary}"
+    )
+    manager_email = os.getenv("MANAGER_EMAIL", "").strip()
+    manager_email_delivery = send_real_email(manager_email, subject, body) if manager_email else None
+
     inbox_item = SimulatedInbox(
         lead_id=lead.id,
         inbox_type="manager",
-        subject=f"Human AE Escalation: {lead_label} - {reason}",
-        body=(
-            f"Lead ID: {lead.id}\n"
-            f"Contact: {lead.name} | {lead.email} | {lead.phone or 'N/A'}\n"
-            f"Team Size: {lead.team_size or 'Unknown'} | Stage: {lead.stage}\n"
-            f"Recommended Plan: {lead.recommended_plan or 'TBD'}\n"
-            f"Reason: {reason}\n\n"
-            f"Context Summary:\n{summary}"
-        ),
+        subject=subject,
+        body=body,
         created_at=utcnow(),
     )
     db.add(inbox_item)
@@ -53,4 +60,5 @@ def escalate_to_human(
         "reason": escalation.reason,
         "status": escalation.status,
         "manager_inbox_notified": True,
+        "manager_email_delivery": manager_email_delivery,
     }

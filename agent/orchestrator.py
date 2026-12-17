@@ -11,6 +11,7 @@ from agent.prompts import (
 )
 from agent.rag import retrieve_relevant_context
 from agent.scorer import compute_hybrid_score
+from channels.email_service import send_real_email
 from db.models import Lead, Message, SimulatedInbox
 from tools.discount_policy import check_discount_policy
 from tools.escalation import escalate_to_human
@@ -253,6 +254,22 @@ def process_chat_turn(
     )
     db.add(outbound_msg)
     lead.updated_at = utcnow()
+
+    email_delivery = None
+    if channel == "email" and not lead.do_not_contact and lead.consent_status != "revoked":
+        subject = f"Re: Zoho CRM for {lead.company or lead.name}"
+        email_delivery = send_real_email(lead.email, subject, turn_res["reply"])
+        status_tag = "SENT" if email_delivery["sent_real_email"] else "LOGGED"
+        db.add(
+            SimulatedInbox(
+                lead_id=lead.id,
+                inbox_type="email",
+                subject=f"[{status_tag}] {subject}",
+                body=turn_res["reply"],
+                created_at=utcnow(),
+            )
+        )
+
     db.commit()
     db.refresh(lead)
     db.refresh(outbound_msg)
@@ -274,6 +291,7 @@ def process_chat_turn(
         "input_tokens": total_in_tok,
         "output_tokens": total_out_tok,
         "estimated_cost_usd": total_cost,
+        "email_delivery": email_delivery,
         "lead_snapshot": {
             "stage": lead.stage,
             "qualification_score": lead.qualification_score,
@@ -353,11 +371,20 @@ def trigger_proactive_outreach(
     )
     db.add(outbound_msg)
 
+    email_delivery = None
+    subject = f"Zoho CRM for {lead.company or lead.name} - Tailored Recommendation"
+    if delivery_channel == "email":
+        email_delivery = send_real_email(lead.email, subject, turn_res["reply"])
+        status_tag = "SENT" if email_delivery["sent_real_email"] else "LOGGED"
+        logged_subject = f"[{status_tag}] {subject}"
+    else:
+        logged_subject = subject
+
     db.add(
         SimulatedInbox(
             lead_id=lead.id,
             inbox_type=delivery_channel,
-            subject=f"Zoho CRM for {lead.company or lead.name} - Tailored Recommendation",
+            subject=logged_subject,
             body=turn_res["reply"],
             created_at=utcnow(),
         )
@@ -374,4 +401,5 @@ def trigger_proactive_outreach(
         "model_used": turn_res["model_used"],
         "failover_used": turn_res["failover_used"],
         "latency_ms": turn_res["latency_ms"],
+        "email_delivery": email_delivery,
     }

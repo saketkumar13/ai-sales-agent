@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
+from channels.email_service import send_real_email
 from db.models import Escalation, FollowUp, Lead, Message, SimulatedInbox
 from tools.discount_policy import load_policy_dict
 from tools.escalation import escalate_to_human
@@ -46,6 +47,7 @@ def run_followup_scheduler(db: Session) -> dict:
     stats = {
         "evaluated_leads": 0,
         "sent_followups": 0,
+        "real_emails_sent": 0,
         "scheduled_new_followups": 0,
         "blocked_dnc": 0,
         "closed_max_followups": 0,
@@ -138,11 +140,18 @@ def run_followup_scheduler(db: Session) -> dict:
                 delivery_channel = lead.preferred_channel if lead.preferred_channel in ("email", "whatsapp") else "email"
                 fu.channel = delivery_channel
                 body = fu.message_draft or _compose_followup_message(lead, fu.context_summary)
+                subject = f"Follow-up #{int(lead.followup_count or 0) + 1}: Zoho CRM for {lead.company or lead.name}"
+                if delivery_channel == "email":
+                    email_res = send_real_email(lead.email, subject, body)
+                    if email_res["sent_real_email"]:
+                        stats["real_emails_sent"] += 1
+                    status_tag = "SENT" if email_res["sent_real_email"] else "LOGGED"
+                    subject = f"[{status_tag}] {subject}"
                 db.add(
                     SimulatedInbox(
                         lead_id=lead.id,
                         inbox_type=delivery_channel,
-                        subject=f"Follow-up #{int(lead.followup_count or 0) + 1}: Zoho CRM for {lead.company or lead.name}",
+                        subject=subject,
                         body=body,
                         created_at=now,
                     )
