@@ -59,6 +59,20 @@ async function loadLeads(selectId = null) {
   state.leads = leads;
   const sel = document.getElementById("lead-selector");
   sel.innerHTML = "";
+  if (leads.length === 0) {
+    state.activeLeadId = null;
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "No leads yet — create a lead below";
+    sel.appendChild(opt);
+    document.getElementById("active-lead-banner").textContent = "Create a lead in '+ New Lead & Proactive Outreach' to start";
+    document.getElementById("lead-profile-box").innerHTML = `<div class="muted-small full-span">No active lead selected.</div>`;
+    document.getElementById("chat-messages").innerHTML = `<div class="muted-small">Create a lead on the left to start selling Zoho CRM.</div>`;
+    document.getElementById("csat-status").textContent = "";
+    const acc = document.getElementById("new-lead-accordion");
+    if (acc) acc.open = true;
+    return;
+  }
   leads.forEach((l) => {
     const opt = document.createElement("option");
     opt.value = l.id;
@@ -126,7 +140,7 @@ async function loadInbox() {
   const box = document.getElementById("inbox-list");
   box.innerHTML = "";
   if (items.length === 0) {
-    box.innerHTML = `<div class="muted-small">No simulated messages yet.</div>`;
+    box.innerHTML = `<div class="muted-small">No outreach or alerts yet. Create a lead or run follow-ups to see live activity.</div>`;
     return;
   }
   items.forEach((i) => {
@@ -143,7 +157,7 @@ async function loadInbox() {
 
 function bindSalesConsole() {
   document.getElementById("lead-selector").addEventListener("change", (e) => {
-    loadLeadDetail(Number(e.target.value));
+    if (e.target.value) loadLeadDetail(Number(e.target.value));
   });
 
   document.getElementById("lead-form").addEventListener("submit", async (e) => {
@@ -164,7 +178,7 @@ function bindSalesConsole() {
           timeline: document.getElementById("lead-timeline").value || null,
           preferred_channel: document.getElementById("lead-channel").value,
           trigger_proactive: document.getElementById("lead-proactive").checked,
-          simulate_gemini_failure: document.getElementById("simulate-failure-toggle").checked,
+          simulate_gemini_failure: false,
         }),
       });
       e.target.reset();
@@ -181,7 +195,10 @@ function bindSalesConsole() {
 
   document.getElementById("chat-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!state.activeLeadId) return;
+    if (!state.activeLeadId) {
+      alert("Create or select a lead first.");
+      return;
+    }
     const input = document.getElementById("chat-input");
     const btn = document.getElementById("chat-send-btn");
     const text = input.value.trim();
@@ -197,7 +214,7 @@ function bindSalesConsole() {
           message: text,
           session_id: state.sessionId,
           channel: document.getElementById("chat-channel").value,
-          simulate_gemini_failure: document.getElementById("simulate-failure-toggle").checked,
+          simulate_gemini_failure: false,
         }),
       });
       await loadLeads(state.activeLeadId);
@@ -519,7 +536,7 @@ async function loadEvalData() {
           body: JSON.stringify({
             resolution_note: "Verified competitor/onboarding policy in KB and re-ran live check.",
             rerun_test_message: "Does Zoho CRM include free custom data migration or what are standard onboarding terms for 15 seats?",
-            simulate_gemini_failure: document.getElementById("simulate-failure-toggle").checked,
+            simulate_gemini_failure: false,
           }),
         });
         alert(`Resolved! Re-run model: ${res.rerun_result?.model_used || "ok"}`);

@@ -43,8 +43,6 @@ async def lifespan(app: FastAPI):
     init_db()
     with SessionLocal() as db:
         seed_database(db)
-        if db.query(Report).count() == 0:
-            generate_daily_report(db)
     start_scheduler()
     try:
         yield

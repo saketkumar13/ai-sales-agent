@@ -49,7 +49,7 @@
             </div>
           </div>
 
-          <details class="card accordion">
+          <details class="card accordion" id="new-lead-accordion">
             <summary class="accordion-summary">+ New Lead &amp; Proactive Outreach</summary>
             <form id="lead-form" class="form-grid mt-12">
               <input type="text" id="lead-name" placeholder="Full Name *" required />
@@ -81,10 +81,6 @@
                 <h2>Sales Conversation</h2>
                 <span id="active-lead-banner" class="muted-small">Select or create a lead</span>
               </div>
-              <label class="toggle-failover">
-                <input type="checkbox" id="simulate-failure-toggle" />
-                <span>Simulate Gemini Outage</span>
-              </label>
             </div>
             <div id="chat-messages" class="chat-messages"></div>
             <form id="chat-form" class="chat-input-row">
@@ -100,7 +96,7 @@
 
           <div class="card">
             <div class="section-head">
-              <h2>Simulated Inbox</h2>
+              <h2>Outreach &amp; Escalation Log</h2>
               <div class="pill-tabs">
                 <button class="inbox-filter active" data-type="">All</button>
                 <button class="inbox-filter" data-type="email">Email</button>
