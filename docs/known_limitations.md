@@ -1,0 +1,8 @@
+# Known Limitations & Production Hardening Roadmap
+
+1. **Simulated Delivery Channels**: Email, WhatsApp, and Manager notifications are persisted to the `simulated_inbox` SQLite table rather than dispatched via external SMTP/WhatsApp Business APIs (by design for safe, zero-extra-key deployment). Adding real transport requires swapping `SimulatedInbox` writes with an adapter layer.
+2. **Single-Node SQLite Concurrency**: SQLite (`zoho_sales_agent.db`) is ideal for single-service demos and free-tier Render deployments, but high-concurrency multi-worker production traffic should migrate `DATABASE_URL` to PostgreSQL and use a distributed job lock for APScheduler.
+3. **Ephemeral Disk on Free PaaS Tiers**: On Render free instances, local SQLite files and `reports/daily/*.md` reset on container redeploy unless backed by a persistent disk volume or managed Postgres + object storage.
+4. **RAG Scale**: `agent/rag.py` performs in-process cosine similarity over SQLite-cached embedding JSON. This is sub-millisecond for dozens of product, policy, and competitor docs, but larger enterprise knowledge bases (10,000+ chunks) should adopt `pgvector` or a dedicated vector index.
+5. **Embedding Fallback During Gemini Outage**: When `GEMINI_API_KEY` is unavailable or simulated failure is active, RAG automatically falls back from `text-embedding-004` cosine similarity to token-overlap keyword scoring; synonyms without shared tokens may rank lower during an outage.
+6. **Authentication**: The Admin and Eval tabs are open for single-service demo convenience; production deployment should wrap `/api/products`, `/api/policies`, `/api/competitors`, and `/api/evals` behind RBAC / OAuth middleware.
