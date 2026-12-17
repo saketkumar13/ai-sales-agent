@@ -11,8 +11,8 @@
     <div class="brand">
       <div class="brand-badge">Z</div>
       <div>
-        <h1>Zoho CRM India AI Sales Agent</h1>
-        <p class="subtitle">Autonomous B2B Sales Rep · Gemini Primary + Groq Failover · Live DB & RAG</p>
+        <h1>Zoho CRM Sales Agent</h1>
+        <p class="subtitle">India B2B Virtual Rep · Live INR &amp; GST Intelligence</p>
       </div>
     </div>
     <div class="status-pills">
@@ -22,10 +22,10 @@
   </header>
 
   <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="tab-sales">1. Sales Console</button>
-    <button class="tab-btn" data-tab="tab-admin">2. Live Product &amp; Policy Admin</button>
-    <button class="tab-btn" data-tab="tab-bi">3. Automated BI &amp; Reports</button>
-    <button class="tab-btn" data-tab="tab-evals">4. Eval &amp; Reliability Console</button>
+    <button class="tab-btn active" data-tab="tab-sales">Sales Console</button>
+    <button class="tab-btn" data-tab="tab-admin">Products &amp; Policies</button>
+    <button class="tab-btn" data-tab="tab-bi">BI &amp; Reports</button>
+    <button class="tab-btn" data-tab="tab-evals">Evals &amp; Reliability</button>
   </nav>
 
   <main class="container">
@@ -33,35 +33,11 @@
       <div class="grid-sales">
         <div class="col-stack">
           <div class="card">
-            <h2>Ingest New Lead</h2>
-            <form id="lead-form" class="form-grid">
-              <input type="text" id="lead-name" placeholder="Full Name *" required />
-              <input type="email" id="lead-email" placeholder="Work Email *" required />
-              <input type="text" id="lead-phone" placeholder="Phone (+91...)" />
-              <input type="text" id="lead-company" placeholder="Company Name" />
-              <input type="number" id="lead-team-size" placeholder="Team Size (seats)" min="1" />
-              <input type="text" id="lead-current-tool" placeholder="Current Tool (Excel, HubSpot...)" />
-              <input type="number" id="lead-budget" placeholder="Annual Budget (INR)" min="0" />
-              <input type="text" id="lead-timeline" placeholder="Timeline (This month...)" />
-              <select id="lead-channel">
-                <option value="email">Preferred: Email</option>
-                <option value="whatsapp">Preferred: WhatsApp</option>
-              </select>
-              <label class="checkbox-row">
-                <input type="checkbox" id="lead-proactive" checked />
-                <span>Trigger Proactive AI First Touch</span>
-              </label>
-              <button type="submit" class="btn btn-primary full-span">Create Lead &amp; Start</button>
-            </form>
-            <div id="lead-form-status" class="status-msg"></div>
-          </div>
-
-          <div class="card">
-            <h2>Returning Lead &amp; Profile</h2>
+            <h2>Active Lead</h2>
             <select id="lead-selector" class="full-width"></select>
             <div id="lead-profile-box" class="profile-box"></div>
             <div class="csat-box">
-              <span>Post-Chat CSAT Rating:</span>
+              <span>Rate Experience:</span>
               <div class="csat-stars" id="csat-stars">
                 <button type="button" data-rating="1">1★</button>
                 <button type="button" data-rating="2">2★</button>
@@ -72,18 +48,42 @@
               <span id="csat-status" class="muted-small"></span>
             </div>
           </div>
+
+          <details class="card accordion">
+            <summary class="accordion-summary">+ New Lead &amp; Proactive Outreach</summary>
+            <form id="lead-form" class="form-grid mt-12">
+              <input type="text" id="lead-name" placeholder="Full Name *" required />
+              <input type="email" id="lead-email" placeholder="Work Email *" required />
+              <input type="text" id="lead-company" placeholder="Company" />
+              <input type="number" id="lead-team-size" placeholder="Seats" min="1" />
+              <input type="text" id="lead-current-tool" placeholder="Current Tool" />
+              <input type="number" id="lead-budget" placeholder="Budget (INR/yr)" min="0" />
+              <input type="text" id="lead-timeline" placeholder="Timeline" />
+              <input type="text" id="lead-phone" placeholder="Phone (+91...)" />
+              <select id="lead-channel">
+                <option value="email">Email</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+              <label class="checkbox-row">
+                <input type="checkbox" id="lead-proactive" checked />
+                <span>Auto First Touch</span>
+              </label>
+              <button type="submit" class="btn btn-primary full-span">Create Lead &amp; Start</button>
+            </form>
+            <div id="lead-form-status" class="status-msg"></div>
+          </details>
         </div>
 
         <div class="col-stack">
           <div class="card chat-card">
             <div class="chat-header">
               <div>
-                <h2>Live Multi-Turn Sales Chat</h2>
+                <h2>Sales Conversation</h2>
                 <span id="active-lead-banner" class="muted-small">Select or create a lead</span>
               </div>
               <label class="toggle-failover">
                 <input type="checkbox" id="simulate-failure-toggle" />
-                <span>Simulate Gemini API Failure (Groq Failover)</span>
+                <span>Simulate Gemini Outage</span>
               </label>
             </div>
             <div id="chat-messages" class="chat-messages"></div>
@@ -93,14 +93,14 @@
                 <option value="whatsapp">WhatsApp</option>
                 <option value="email">Email</option>
               </select>
-              <input type="text" id="chat-input" placeholder="Ask about Zoho CRM plans, INR quotes, HubSpot comparison, discounts..." required />
+              <input type="text" id="chat-input" placeholder="Ask about Zoho CRM plans, INR quotes, HubSpot comparison, or demos..." required />
               <button type="submit" class="btn btn-primary" id="chat-send-btn">Send</button>
             </form>
           </div>
 
           <div class="card">
             <div class="section-head">
-              <h2>Simulated Inbox (Email / WhatsApp / Manager)</h2>
+              <h2>Simulated Inbox</h2>
               <div class="pill-tabs">
                 <button class="inbox-filter active" data-type="">All</button>
                 <button class="inbox-filter" data-type="email">Email</button>
@@ -116,15 +116,15 @@
 
     <section id="tab-admin" class="tab-panel">
       <div class="admin-banner">
-        <span>All edits persist to SQLite and reindex RAG immediately — changes take effect on the very next AI agent turn.</span>
-        <button id="btn-reindex-rag" class="btn btn-secondary">Reindex RAG Embeddings</button>
+        <span>Live SQLite configuration — updates take effect on the very next AI response.</span>
+        <button id="btn-reindex-rag" class="btn btn-secondary">Reindex Knowledge Base</button>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2>Zoho CRM Plans (INR excl. 18% GST)</h2>
           <div id="admin-products-list" class="admin-list"></div>
-          <h3>Add / Update Plan</h3>
+          <h3>Add or Update Plan</h3>
           <form id="product-form" class="form-grid">
             <input type="hidden" id="prod-id" />
             <input type="text" id="prod-code" placeholder="Code (e.g. ENTERPRISE)" required />
@@ -134,14 +134,14 @@
             <input type="number" id="prod-limit" placeholder="User limit (blank=unlimited)" />
             <input type="text" id="prod-ideal" placeholder="Ideal for" />
             <textarea id="prod-features" class="full-span" rows="2" placeholder="Comma-separated features"></textarea>
-            <button type="submit" class="btn btn-primary full-span">Save Product</button>
+            <button type="submit" class="btn btn-primary full-span">Save Plan</button>
           </form>
         </div>
 
         <div class="card">
-          <h2>Add-ons &amp; Live Guardrail Policies</h2>
+          <h2>Add-ons &amp; Guardrail Policies</h2>
           <div id="admin-addons-list" class="admin-list"></div>
-          <h3>Edit Policy JSON</h3>
+          <h3>Policy Settings</h3>
           <select id="policy-selector" class="full-width"></select>
           <textarea id="policy-json-editor" class="code-area" rows="6"></textarea>
           <button id="btn-save-policy" class="btn btn-primary">Save Policy</button>
@@ -150,31 +150,31 @@
       </div>
 
       <div class="card mt-16">
-        <h2>Competitor Comparison Knowledge Base (HubSpot / Salesforce)</h2>
+        <h2>Competitor Comparison Docs</h2>
         <div id="admin-competitors-list" class="admin-list"></div>
-        <h3>Add / Update Competitor Doc</h3>
+        <h3>Add or Update Comparison Doc</h3>
         <form id="competitor-form" class="form-grid">
           <input type="hidden" id="comp-id" />
           <input type="text" id="comp-name" placeholder="Competitor (HubSpot / Salesforce)" required />
           <input type="text" id="comp-title" placeholder="Document Title" required />
           <textarea id="comp-content" class="full-span" rows="3" placeholder="Grounded comparison facts..." required></textarea>
-          <button type="submit" class="btn btn-primary full-span">Save Competitor Doc</button>
+          <button type="submit" class="btn btn-primary full-span">Save Document</button>
         </form>
       </div>
     </section>
 
     <section id="tab-bi" class="tab-panel">
       <div class="toolbar-row">
-        <h2>Executive Sales BI &amp; Autonomous Operations</h2>
+        <h2>Sales BI &amp; Automated Operations</h2>
         <div class="btn-group">
-          <button id="btn-run-scheduler" class="btn btn-secondary">Run Follow-up Scheduler Now</button>
-          <button id="btn-run-report" class="btn btn-primary">Generate Daily Report Now</button>
-          <button id="btn-refresh-bi" class="btn btn-outline">Refresh BI</button>
+          <button id="btn-run-scheduler" class="btn btn-secondary">Run Follow-ups Now</button>
+          <button id="btn-run-report" class="btn btn-primary">Generate Daily Report</button>
+          <button id="btn-refresh-bi" class="btn btn-outline">Refresh</button>
         </div>
       </div>
       <div id="bi-action-status" class="status-msg"></div>
 
-      <div id="bi-kpi-grid" class="kpi-grid"></div>
+      <div id="bi-kpi-grid" class="kpi-grid mt-12"></div>
 
       <div class="grid-2 mt-16">
         <div class="card">
@@ -190,14 +190,14 @@
           <div id="chart-intents" class="bar-chart"></div>
         </div>
         <div class="card">
-          <h3>Lost Reasons &amp; Model Latency/Cost</h3>
+          <h3>Lost Reasons &amp; Model Usage</h3>
           <div id="chart-lost-ai" class="bar-chart"></div>
         </div>
       </div>
 
       <div class="card mt-16">
         <div class="section-head">
-          <h2>Automated Daily Management Reports</h2>
+          <h2>Daily Management Reports</h2>
           <select id="report-selector"></select>
         </div>
         <pre id="report-markdown-view" class="markdown-view"></pre>
@@ -206,22 +206,22 @@
 
     <section id="tab-evals" class="tab-panel">
       <div class="toolbar-row">
-        <h2>Evaluation Suite, Benchmarks &amp; Reliability</h2>
+        <h2>Evaluations, Benchmarks &amp; Quality Queue</h2>
         <div class="btn-group">
-          <button id="btn-run-evals" class="btn btn-primary">Run 9-Scenario Eval Suite</button>
-          <button id="btn-run-benchmark" class="btn btn-secondary">Run Gemini vs Groq Benchmark</button>
+          <button id="btn-run-evals" class="btn btn-primary">Run Eval Suite</button>
+          <button id="btn-run-benchmark" class="btn btn-secondary">Benchmark Models</button>
         </div>
       </div>
       <div id="eval-action-status" class="status-msg"></div>
 
       <div class="card mt-16">
-        <h3>10 Core Evaluation Metrics</h3>
+        <h3>10 Evaluation Metrics</h3>
         <div id="eval-metrics-grid" class="kpi-grid"></div>
       </div>
 
       <div class="grid-2 mt-16">
         <div class="card">
-          <h3>Gemini vs Groq Model Benchmark</h3>
+          <h3>Gemini vs Groq Benchmark</h3>
           <div id="benchmark-table-box"></div>
         </div>
         <div class="card">
@@ -231,12 +231,12 @@
       </div>
 
       <div class="card mt-16">
-        <h3>Scenario Breakdown (7 Mandatory Edge Cases + Pricing &amp; Policy Checks)</h3>
+        <h3>Edge-Case Scenario Results</h3>
         <div id="eval-scenarios-table"></div>
       </div>
 
       <div class="card mt-16">
-        <h3>Flagged Interaction Review Queue (Error → KB/Policy Fix → Re-run Passing)</h3>
+        <h3>Flagged Interaction Review Queue</h3>
         <div id="flagged-queue-box"></div>
       </div>
     </section>

@@ -106,16 +106,14 @@ async function loadLeadDetail(leadId) {
     const div = document.createElement("div");
     div.className = `msg-bubble ${m.role === "user" ? "msg-user" : "msg-assistant"}`;
     const tools = (m.tool_calls || []).map((t) => t.tool).join(", ");
+    const metaParts = [m.channel];
+    if (m.intent) metaParts.push(m.intent);
+    if (m.model_used) metaParts.push(m.model_used);
+    if (m.latency_ms) metaParts.push(`${m.latency_ms}ms`);
+    if (tools) metaParts.push(`tools: ${tools}`);
     div.innerHTML = `
       <div>${escapeHtml(m.content).replace(/\n/g, "<br/>")}</div>
-      <div class="msg-meta">
-        <span class="meta-chip">${escapeHtml(m.channel)}</span>
-        ${m.intent ? `<span class="meta-chip">intent: ${escapeHtml(m.intent)}</span>` : ""}
-        ${m.sentiment ? `<span class="meta-chip">sentiment: ${escapeHtml(m.sentiment)}</span>` : ""}
-        ${m.model_used ? `<span class="meta-chip">model: ${escapeHtml(m.model_used)}</span>` : ""}
-        ${m.latency_ms ? `<span class="meta-chip">${m.latency_ms} ms</span>` : ""}
-        ${tools ? `<span class="meta-chip">tools: ${escapeHtml(tools)}</span>` : ""}
-      </div>
+      <div class="msg-meta">${escapeHtml(metaParts.join(" · "))}</div>
     `;
     chatBox.appendChild(div);
   });
