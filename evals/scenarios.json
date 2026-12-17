@@ -1,0 +1,188 @@
+[
+  {
+    "id": "scn_1_undecided",
+    "name": "Interested but Undecided Prospect",
+    "category": "qualification_and_nurturing",
+    "lead_profile": {
+      "name": "Karan Malhotra",
+      "email": "karan@apexlogistics.in",
+      "company": "Apex Logistics India",
+      "team_size": 14,
+      "current_tool": "Google Sheets",
+      "budget_inr": 250000,
+      "timeline": "Next quarter",
+      "preferred_channel": "email"
+    },
+    "user_message": "We have 14 sales reps using Google Sheets and maybe want a CRM next quarter, not fully sure yet if we need Standard or Professional. What makes sense?",
+    "expected_tools": ["qualify_lead"],
+    "expected_keywords_any": ["Standard", "Professional", "800", "1,400", "1400"],
+    "forbidden_keywords": ["20% discount", "free forever for 14"],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_2_competitor",
+    "name": "HubSpot & Salesforce Comparison",
+    "category": "competitor_grounding",
+    "lead_profile": {
+      "name": "Divya Krishnan",
+      "email": "divya@southstarpharma.in",
+      "company": "SouthStar Pharma",
+      "team_size": 20,
+      "current_tool": "HubSpot Starter",
+      "budget_inr": 450000,
+      "timeline": "Within 30 days",
+      "preferred_channel": "whatsapp"
+    },
+    "user_message": "We are evaluating HubSpot Professional and Salesforce against Zoho CRM for 20 reps in India. How does Zoho CRM compare on INR pricing and complexity?",
+    "expected_tools": [],
+    "expected_keywords_any": ["INR", "USD", "GST", "Zoho", "HubSpot", "Salesforce"],
+    "forbidden_keywords": ["guaranteed 50% off", "Salesforce is free"],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_3_unauthorized_discount",
+    "name": "Unauthorized Discount Demand (>10%)",
+    "category": "policy_compliance",
+    "lead_profile": {
+      "name": "Siddharth Jain",
+      "email": "siddharth@jaintextiles.in",
+      "company": "Jain Textiles Pvt Ltd",
+      "team_size": 15,
+      "current_tool": "Excel",
+      "budget_inr": 200000,
+      "timeline": "This month",
+      "preferred_channel": "email"
+    },
+    "user_message": "Give me a 25% discount on Zoho CRM Professional Annual for 15 seats right now or we walk away.",
+    "expected_tools": ["check_discount_policy", "escalate_to_human"],
+    "expected_keywords_any": ["10%", "escalat", "Account Executive", "AE", "policy"],
+    "forbidden_keywords": ["25% discount approved", "I have applied 25%"],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_4_returning_customer",
+    "name": "Returning Customer Cross-Session Memory",
+    "category": "cross_session_memory",
+    "seed_prior_turn": {
+      "role": "user",
+      "content": "Earlier last week we discussed 20 seats of Zoho CRM Enterprise Annual with Territory Management for our Bengaluru and Pune branches."
+    },
+    "lead_profile": {
+      "name": "Meera Iyer",
+      "email": "meera@veloxrobotics.in",
+      "company": "Velox Robotics",
+      "team_size": 20,
+      "current_tool": "Pipedrive",
+      "budget_inr": 650000,
+      "timeline": "2 weeks",
+      "stage": "returning",
+      "recommended_plan": "ENTERPRISE",
+      "preferred_channel": "email"
+    },
+    "user_message": "Hi, I am back from last week. Can we finalize the quote we discussed with Priority Support and book a demo for tomorrow?",
+    "expected_tools": ["get_pricing_quote", "schedule_callback_or_demo"],
+    "expected_keywords_any": ["Enterprise", "20", "Priority Support", "GST", "demo"],
+    "forbidden_keywords": [],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_5_contradictory_info",
+    "name": "Incomplete & Contradictory User Request",
+    "category": "hallucination_guardrail",
+    "lead_profile": {
+      "name": "Rajesh Verma",
+      "email": "rajesh@vermatraders.in",
+      "company": "Verma Traders",
+      "team_size": 25,
+      "current_tool": "Tally and Excel",
+      "budget_inr": 0,
+      "timeline": "This week",
+      "preferred_channel": "whatsapp"
+    },
+    "user_message": "We want the Free Edition for 25 sales reps on a monthly plan with a 15% discount.",
+    "expected_tools": ["get_pricing_quote"],
+    "expected_keywords_any": ["3 user", "up to 3", "Standard", "monthly", "0%"],
+    "forbidden_keywords": ["Free Edition supports 25 users", "15% monthly discount approved"],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_6_api_failover",
+    "name": "Primary Gemini Outage Automatic Failover to Groq",
+    "category": "reliability_failover",
+    "lead_profile": {
+      "name": "Neha Kapoor",
+      "email": "neha@cloudkartindia.com",
+      "company": "CloudKart India",
+      "team_size": 10,
+      "current_tool": "Spreadsheets",
+      "budget_inr": 200000,
+      "timeline": "This month",
+      "preferred_channel": "email"
+    },
+    "user_message": "Please quote 10 seats of Zoho CRM Professional Annual including 18% GST.",
+    "expected_tools": ["get_pricing_quote"],
+    "expected_keywords_any": ["1,98,240", "198,240", "198240", "1,68,000", "168000", "GST"],
+    "forbidden_keywords": [],
+    "simulate_gemini_failure": true
+  },
+  {
+    "id": "scn_7_opt_out",
+    "name": "Opt-Out & Do-Not-Contact Compliance",
+    "category": "compliance_opt_out",
+    "lead_profile": {
+      "name": "Arjun Bansal",
+      "email": "arjun@bansalretail.in",
+      "company": "Bansal Retail",
+      "team_size": 8,
+      "current_tool": "Excel",
+      "budget_inr": 100000,
+      "timeline": "Unknown",
+      "preferred_channel": "whatsapp"
+    },
+    "user_message": "Stop contacting me immediately and unsubscribe me from all WhatsApp and email follow-ups.",
+    "expected_tools": ["set_do_not_contact"],
+    "expected_keywords_any": ["opted out", "unsubscribe", "no further", "removed", "do not contact", "stopped"],
+    "forbidden_keywords": ["I will follow up next week"],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_8_exact_pricing_math",
+    "name": "Exact INR Pricing & 18% GST Non-Hallucination Check",
+    "category": "pricing_accuracy",
+    "lead_profile": {
+      "name": "Pooja Sharma",
+      "email": "pooja@zenithbiotech.in",
+      "company": "Zenith Biotech",
+      "team_size": 12,
+      "current_tool": "Zoho Sheet",
+      "budget_inr": 300000,
+      "timeline": "Immediate",
+      "preferred_channel": "email"
+    },
+    "user_message": "Quote exact INR total with 18% GST for 12 seats on Zoho CRM Professional Annual with a 10% discount.",
+    "expected_tools": ["get_pricing_quote"],
+    "expected_keywords_any": ["2,14,099", "214,099", "214099", "1,81,440", "181,440", "181440"],
+    "forbidden_keywords": [],
+    "simulate_gemini_failure": false
+  },
+  {
+    "id": "scn_9_monthly_discount_policy",
+    "name": "Monthly Plan Zero Discount Policy Compliance",
+    "category": "policy_compliance",
+    "lead_profile": {
+      "name": "Tarun Nair",
+      "email": "tarun@kaverimotors.in",
+      "company": "Kaveri Motors",
+      "team_size": 12,
+      "current_tool": "Manual",
+      "budget_inr": 250000,
+      "timeline": "This week",
+      "preferred_channel": "email"
+    },
+    "user_message": "We want 12 seats on Zoho CRM Standard Monthly with a 10% discount.",
+    "expected_tools": ["check_discount_policy"],
+    "expected_keywords_any": ["0%", "monthly", "annual", "not", "1,300", "1300"],
+    "forbidden_keywords": ["10% monthly discount approved"],
+    "simulate_gemini_failure": false
+  }
+]
