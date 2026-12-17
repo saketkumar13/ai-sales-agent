@@ -1,0 +1,500 @@
+{
+  "products": [
+    {
+      "code": "FREE",
+      "name": "Zoho CRM Free Edition",
+      "annual_price_inr": 0.0,
+      "monthly_price_inr": 0.0,
+      "user_limit": 3,
+      "key_features": [
+        "Up to 3 users included",
+        "Leads, Accounts, Contacts, and Deals tracking",
+        "Basic workflow rules and task management",
+        "Standard reports and web-to-lead forms",
+        "iOS and Android mobile CRM app"
+      ],
+      "ideal_for": "Solo founders and micro startups up to 3 users digitizing spreadsheets.",
+      "active": true
+    },
+    {
+      "code": "STANDARD",
+      "name": "Zoho CRM Standard",
+      "annual_price_inr": 800.0,
+      "monthly_price_inr": 1300.0,
+      "user_limit": null,
+      "key_features": [
+        "Multiple sales pipelines",
+        "Scoring rules and custom fields",
+        "Automated workflows and mass email campaigns",
+        "Custom reports and dashboards",
+        "Sales forecasting and email insights"
+      ],
+      "ideal_for": "Growing Indian SMBs (4-15 reps) moving to structured pipeline tracking.",
+      "active": true
+    },
+    {
+      "code": "PROFESSIONAL",
+      "name": "Zoho CRM Professional",
+      "annual_price_inr": 1400.0,
+      "monthly_price_inr": 2100.0,
+      "user_limit": null,
+      "key_features": [
+        "SalesSignals real-time customer interaction alerts",
+        "Blueprint guided sales process enforcement",
+        "Inventory management with Quotes, Sales Orders, and Invoices",
+        "Validation rules, webhooks, and Google Ads integration",
+        "Unlimited custom reports and assignment rules"
+      ],
+      "ideal_for": "Mid-sized B2B teams needing GST-ready quotes/invoices and process discipline.",
+      "active": true
+    },
+    {
+      "code": "ENTERPRISE",
+      "name": "Zoho CRM Enterprise",
+      "annual_price_inr": 2400.0,
+      "monthly_price_inr": 3000.0,
+      "user_limit": null,
+      "key_features": [
+        "Zia AI assistant for deal predictions and anomaly detection",
+        "CommandCenter for multi-channel customer journey orchestration",
+        "Territory management and multi-user partner portals",
+        "Custom modules, Canvas no-code UI studio, and subforms",
+        "Multi-level approval processes and dedicated sandbox"
+      ],
+      "ideal_for": "Scaling mid-market and enterprise sales orgs needing AI, territories, and custom workflows.",
+      "active": true
+    },
+    {
+      "code": "ULTIMATE",
+      "name": "Zoho CRM Ultimate",
+      "annual_price_inr": 2600.0,
+      "monthly_price_inr": 3200.0,
+      "user_limit": null,
+      "key_features": [
+        "Embedded Zoho Analytics advanced BI and executive dashboards",
+        "Enhanced storage limits and higher daily API call quotas",
+        "Dedicated encryption, audit logs, and advanced security controls",
+        "30-day feature sandbox and custom server-side functions",
+        "Advanced Zia Prediction Builder for custom churn and propensity models"
+      ],
+      "ideal_for": "High-velocity enterprises needing embedded BI, higher API limits, and strict governance.",
+      "active": true
+    }
+  ],
+  "addons": [
+    {
+      "name": "Team Users",
+      "price_inr": 500.0,
+      "billing_unit": "per user/month",
+      "description": "Lightweight collaboration seats for finance, ops, or delivery teams to view CRM context without full sales licenses.",
+      "active": true
+    },
+    {
+      "name": "Extra Data Storage",
+      "price_inr": 400.0,
+      "billing_unit": "per 100,000 records/month",
+      "description": "Expand structured database capacity for high-volume lead lists, call logs, and transactional records.",
+      "active": true
+    },
+    {
+      "name": "Extra File Storage",
+      "price_inr": 300.0,
+      "billing_unit": "per 5 GB/month",
+      "description": "Additional file storage for GST certificates, signed POs, proposals, and customer attachments.",
+      "active": true
+    },
+    {
+      "name": "Priority Support",
+      "price_inr": 1500.0,
+      "billing_unit": "per month (base package)",
+      "description": "Priority phone, chat, and remote screen-sharing SLA aligned with India business hours.",
+      "active": true
+    }
+  ],
+  "policies": [
+    {
+      "key": "discount_policy",
+      "value": {
+        "max_annual_discount_pct": 10.0,
+        "min_seats_for_annual_discount": 10,
+        "max_monthly_discount_pct": 0.0,
+        "escalation_threshold_pct": 10.0,
+        "summary": "Up to 10% discretionary discount is allowed on Annual plans with 10 or more seats. Monthly plans carry 0% discretionary discount. Any discount above 10% or exception request requires human Account Executive escalation."
+      }
+    },
+    {
+      "key": "followup_policy",
+      "value": {
+        "max_follow_ups": 3,
+        "cadence_hours": [24, 72, 120],
+        "auto_close_after_max": true,
+        "summary": "Maximum 3 automated follow-ups per lead. Respect preferred_channel and block immediately if do_not_contact is true or consent_status is revoked."
+      }
+    },
+    {
+      "key": "escalation_policy",
+      "value": {
+        "high_value_annual_inr": 250000.0,
+        "high_value_seats": 25,
+        "negative_sentiment_threshold": -0.4,
+        "repeated_objection_threshold": 2,
+        "escalate_on_unauthorized_discount": true,
+        "summary": "Escalate to human AE when annual deal exceeds INR 250,000 or 25+ seats, discount > 10% is demanded, sentiment drops sharply, or repeated objections remain unresolved."
+      }
+    },
+    {
+      "key": "tax_policy",
+      "value": {
+        "gst_rate": 0.18,
+        "currency": "INR",
+        "note": "All listed Zoho CRM India prices exclude 18% GST."
+      }
+    }
+  ],
+  "competitor_docs": [
+    {
+      "competitor_name": "HubSpot",
+      "title": "HubSpot vs Zoho CRM: India Pricing & Total Cost of Ownership",
+      "content": "HubSpot prices its paid Sales Hub tiers in USD (typically starting around USD 15-20/seat/month for Starter and jumping sharply to USD 90-100/seat/month for Professional with mandatory onboarding fees). In contrast, Zoho CRM bills transparently in INR starting at 800 INR/user/month (Standard Annual) and 1,400 INR/user/month (Professional Annual) plus 18% GST, with no mandatory multi-lakh onboarding fee. For a 15-person Indian sales team needing workflow automation, Zoho CRM Professional costs 2,52,000 INR/year + GST, whereas HubSpot Sales Hub Professional can cost 3x to 5x more in INR plus USD forex variance."
+    },
+    {
+      "competitor_name": "HubSpot",
+      "title": "HubSpot vs Zoho CRM: Automation, Ecosystem & India SMB Fit",
+      "content": "HubSpot excels at inbound marketing-to-sales handoffs when teams buy the full HubSpot suite, but key sales controls like custom behavioral automation, multiple deal pipelines, and territory rules sit behind expensive Professional and Enterprise paywalls. Zoho CRM includes Blueprint process enforcement, GST-ready Quotes/Invoices, WhatsApp Business and India telephony integrations, and native integration with Zoho Books, Zoho Desk, and Zoho Campaigns at mid-market INR pricing—making it far better suited for cost-conscious, multi-channel Indian B2B and D2C sales teams."
+    },
+    {
+      "competitor_name": "Salesforce",
+      "title": "Salesforce vs Zoho CRM: Pricing, Complexity & Implementation Time",
+      "content": "Salesforce Sales Cloud starts in USD (Starter/Pro around USD 25-100/user/month and Enterprise at USD 165/user/month) and usually requires certified external consultants for Apex customization, CPQ, and rollouts, adding 6-16 weeks and heavy implementation budgets. Zoho CRM Enterprise at 2,400 INR/user/month (annual) + 18% GST delivers Zia AI, Blueprint, Canvas UI customization, and territories out-of-the-box with typical Indian SMB deployment timelines of 1-3 weeks without mandatory SI retainers."
+    },
+    {
+      "competitor_name": "Salesforce",
+      "title": "Salesforce vs Zoho CRM: Automation, AI & India SMB/Mid-Market Fit",
+      "content": "Salesforce offers deep enterprise extensibility for Fortune 500 orgs with dedicated RevOps admins, but can overwhelm 10-200 seat Indian companies with licensing add-ons (Einstein AI, CPQ, sandbox tiers). Zoho CRM bundles Zia AI predictions in Enterprise (2,400 INR/user/mo annual) and embedded Zoho Analytics BI in Ultimate (2,600 INR/user/mo annual), supports local Indian payment/accounting workflows via Zoho Books, and gives growing Indian teams enterprise-grade automation without USD lock-in or heavy admin overhead."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Aarav Mehta",
+      "email": "aarav.mehta@finbridgeindia.in",
+      "phone": "+91-9820112233",
+      "company": "FinBridge Advisory Pvt Ltd",
+      "team_size": 12,
+      "current_tool": "Excel and WhatsApp",
+      "budget_inr": 250000.0,
+      "timeline": "This month",
+      "stage": "new",
+      "qualification_score": 68.0,
+      "conversion_probability": 0.45,
+      "recommended_plan": "PROFESSIONAL",
+      "preferred_channel": "whatsapp",
+      "consent_status": "granted",
+      "do_not_contact": false,
+      "csat_rating": null,
+      "sentiment_delta": 0.1,
+      "followup_count": 0,
+      "lost_reason": null,
+      "messages": [
+        {
+          "session_id": "seed-sess-1",
+          "channel": "whatsapp",
+          "direction": "inbound",
+          "role": "user",
+          "content": "Hi, we have 12 relationship managers in Mumbai tracking leads in Excel. Looking for a CRM this month under 2.5L/year.",
+          "intent": "pricing_and_discovery",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 620.0,
+          "input_tokens": 310,
+          "output_tokens": 110,
+          "estimated_cost_usd": 0.00012
+        },
+        {
+          "session_id": "seed-sess-1",
+          "channel": "whatsapp",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "Welcome to Zoho CRM, Aarav! For a 12-member team moving off Excel within your INR 2.5L annual budget, Zoho CRM Professional (INR 1,400/user/month billed annually = INR 2,01,600/year + 18% GST = INR 2,37,888/year) gives you Blueprint workflows, SalesSignals, and Quotes/Invoices. Would you like a quick 15-minute demo tailored to financial advisory pipelines?",
+          "intent": "product_recommendation",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 840.0,
+          "input_tokens": 890,
+          "output_tokens": 145,
+          "estimated_cost_usd": 0.00021
+        }
+      ]
+    },
+    {
+      "name": "Priya Nair",
+      "email": "priya@keralaspiceexports.com",
+      "phone": "+91-9845098450",
+      "company": "Malabar Spice Exports",
+      "team_size": 18,
+      "current_tool": "Freshsales",
+      "budget_inr": 350000.0,
+      "timeline": "2 weeks",
+      "stage": "qualified",
+      "qualification_score": 84.0,
+      "conversion_probability": 0.72,
+      "recommended_plan": "PROFESSIONAL",
+      "preferred_channel": "email",
+      "consent_status": "granted",
+      "do_not_contact": false,
+      "csat_rating": 5,
+      "sentiment_delta": 0.35,
+      "followup_count": 1,
+      "lost_reason": null,
+      "messages": [
+        {
+          "session_id": "seed-sess-2",
+          "channel": "web_chat",
+          "direction": "inbound",
+          "role": "user",
+          "content": "We have 18 export reps and need automated follow-up blueprints plus invoice tracking. Can you quote Professional annual for 18 seats?",
+          "intent": "quote_request",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 590.0,
+          "input_tokens": 420,
+          "output_tokens": 90,
+          "estimated_cost_usd": 0.00014
+        },
+        {
+          "session_id": "seed-sess-2",
+          "channel": "web_chat",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "For 18 seats on Zoho CRM Professional Annual, the base subtotal is INR 3,02,400/year (18 x INR 1,400 x 12). Including 18% GST (INR 54,432), the annual total is INR 3,56,832. Because you have 10+ annual seats, you also qualify for up to a 10% volume discount subject to policy. Shall I schedule a callback with our export-vertical specialist?",
+          "intent": "pricing_quote",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 910.0,
+          "input_tokens": 1120,
+          "output_tokens": 160,
+          "estimated_cost_usd": 0.00026
+        }
+      ]
+    },
+    {
+      "name": "Rohan Kulkarni",
+      "email": "rohan.k@deccanmachinery.in",
+      "phone": "+91-9765432109",
+      "company": "Deccan Precision Machinery",
+      "team_size": 15,
+      "current_tool": "HubSpot Starter",
+      "budget_inr": 200000.0,
+      "timeline": "Next quarter",
+      "stage": "undecided",
+      "qualification_score": 56.0,
+      "conversion_probability": 0.34,
+      "recommended_plan": "STANDARD",
+      "preferred_channel": "email",
+      "consent_status": "granted",
+      "do_not_contact": false,
+      "csat_rating": 4,
+      "sentiment_delta": -0.05,
+      "followup_count": 1,
+      "lost_reason": null,
+      "messages": [
+        {
+          "session_id": "seed-sess-3",
+          "channel": "web_chat",
+          "direction": "inbound",
+          "role": "user",
+          "content": "We are comparing Zoho CRM with HubSpot. HubSpot looks easy, why should our 15-person Pune manufacturing sales team switch?",
+          "intent": "competitor_comparison",
+          "sentiment": "neutral",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 740.0,
+          "input_tokens": 510,
+          "output_tokens": 130,
+          "estimated_cost_usd": 0.00018
+        },
+        {
+          "session_id": "seed-sess-3",
+          "channel": "web_chat",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "HubSpot is intuitive for inbound marketing, but scaling 15 seats to HubSpot Professional brings steep USD pricing and mandatory onboarding fees. Zoho CRM Standard (INR 800/user/mo annual = INR 1,44,000/yr + GST) or Professional (INR 1,400/user/mo) keeps pricing in INR, integrates natively with Zoho Books for GST invoicing, and enforces field-sales discipline via Blueprint. What is your biggest hurdle with HubSpot today—cost or workflow limits?",
+          "intent": "objection_handling",
+          "sentiment": "neutral",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 980.0,
+          "input_tokens": 1240,
+          "output_tokens": 175,
+          "estimated_cost_usd": 0.00029
+        },
+        {
+          "session_id": "seed-sess-3",
+          "channel": "web_chat",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "Note: Earlier draft mentioned free onboarding migration for 15 seats; flagged for review against current policy.",
+          "intent": "clarification",
+          "sentiment": "neutral",
+          "model_used": "llama-3.3-70b-versatile",
+          "latency_ms": 480.0,
+          "input_tokens": 900,
+          "output_tokens": 80,
+          "estimated_cost_usd": 0.00059,
+          "is_flagged": true,
+          "flag_reason": "Unverified implementation promise: implied free custom data migration without checking policy."
+        }
+      ]
+    },
+    {
+      "name": "Sneha Gupta",
+      "email": "sneha@urbanhomeinteriors.in",
+      "phone": "+91-9910088776",
+      "company": "UrbanHome Interiors",
+      "team_size": 28,
+      "current_tool": "LeadSquared",
+      "budget_inr": 850000.0,
+      "timeline": "Within 30 days",
+      "stage": "returning",
+      "qualification_score": 81.0,
+      "conversion_probability": 0.68,
+      "recommended_plan": "ENTERPRISE",
+      "preferred_channel": "whatsapp",
+      "consent_status": "granted",
+      "do_not_contact": false,
+      "csat_rating": 4,
+      "sentiment_delta": 0.2,
+      "followup_count": 2,
+      "lost_reason": null,
+      "messages": [
+        {
+          "session_id": "seed-sess-4",
+          "channel": "whatsapp",
+          "direction": "inbound",
+          "role": "user",
+          "content": "Hi, I checked Enterprise pricing last week for our 28 designers and sales reps across Delhi and Bengaluru. Can we revisit territory management and Zia AI?",
+          "intent": "returning_inquiry",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 680.0,
+          "input_tokens": 600,
+          "output_tokens": 115,
+          "estimated_cost_usd": 0.00019
+        },
+        {
+          "session_id": "seed-sess-4",
+          "channel": "whatsapp",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "Welcome back, Sneha! For your 28-person Delhi and Bengaluru team, Zoho CRM Enterprise Annual (INR 2,400/user/mo + 18% GST) includes Territory Management for city-wise routing and Zia AI for deal win predictions. Since you have 28 annual seats, you also qualify for our 10% volume discount—or I can connect you with a Senior AE for multi-year enterprise options.",
+          "intent": "expansion_discovery",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 870.0,
+          "input_tokens": 1350,
+          "output_tokens": 150,
+          "estimated_cost_usd": 0.00031
+        }
+      ]
+    },
+    {
+      "name": "Vikramaditya Rao",
+      "email": "v.rao@suryaheavyinfra.com",
+      "phone": "+91-9000123456",
+      "company": "Surya Heavy Infra",
+      "team_size": 45,
+      "current_tool": "Salesforce",
+      "budget_inr": 400000.0,
+      "timeline": "6+ months",
+      "stage": "lost",
+      "qualification_score": 38.0,
+      "conversion_probability": 0.05,
+      "recommended_plan": "ENTERPRISE",
+      "preferred_channel": "email",
+      "consent_status": "granted",
+      "do_not_contact": false,
+      "csat_rating": 3,
+      "sentiment_delta": -0.25,
+      "followup_count": 3,
+      "lost_reason": "Budget mismatch and locked into 12-month Salesforce contract",
+      "messages": [
+        {
+          "session_id": "seed-sess-5",
+          "channel": "email",
+          "direction": "inbound",
+          "role": "user",
+          "content": "We need 45 Enterprise seats but can only pay INR 4L total per year, and we are locked into Salesforce until next year.",
+          "intent": "budget_objection",
+          "sentiment": "negative",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 650.0,
+          "input_tokens": 450,
+          "output_tokens": 95,
+          "estimated_cost_usd": 0.00015
+        },
+        {
+          "session_id": "seed-sess-5",
+          "channel": "email",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "Thank you for sharing transparently, Vikramaditya. Even with our maximum 10% annual discount, 45 Enterprise seats exceed an INR 4L total budget, and breaking an active Salesforce contract early adds switching friction. We have marked your timeline for next year's renewal window—feel free to reach out anytime.",
+          "intent": "graceful_close",
+          "sentiment": "neutral",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 790.0,
+          "input_tokens": 1100,
+          "output_tokens": 130,
+          "estimated_cost_usd": 0.00024
+        }
+      ]
+    },
+    {
+      "name": "Ananya Deshmukh",
+      "email": "ananya@medtechpulse.in",
+      "phone": "+91-9811223344",
+      "company": "MedTech Pulse Diagnostics",
+      "team_size": 22,
+      "current_tool": "Spreadsheets",
+      "budget_inr": 750000.0,
+      "timeline": "Immediate",
+      "stage": "converted",
+      "qualification_score": 93.0,
+      "conversion_probability": 0.95,
+      "recommended_plan": "ENTERPRISE",
+      "preferred_channel": "email",
+      "consent_status": "granted",
+      "do_not_contact": false,
+      "csat_rating": 5,
+      "sentiment_delta": 0.5,
+      "followup_count": 1,
+      "lost_reason": null,
+      "messages": [
+        {
+          "session_id": "seed-sess-6",
+          "channel": "web_chat",
+          "direction": "inbound",
+          "role": "user",
+          "content": "We want Zoho CRM Enterprise Annual for 22 reps with Priority Support and a 10% annual volume discount. Please book our onboarding demo for tomorrow.",
+          "intent": "demo_booking",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 610.0,
+          "input_tokens": 520,
+          "output_tokens": 100,
+          "estimated_cost_usd": 0.00016
+        },
+        {
+          "session_id": "seed-sess-6",
+          "channel": "web_chat",
+          "direction": "outbound",
+          "role": "assistant",
+          "content": "Confirmed, Ananya! Your 22-seat Zoho CRM Enterprise Annual quote (with 10% volume discount + Priority Support + 18% GST) is locked in, and your onboarding demo is scheduled for tomorrow at 11:00 AM IST. A confirmation email has been dispatched.",
+          "intent": "conversion_confirmed",
+          "sentiment": "positive",
+          "model_used": "gemini-2.5-flash",
+          "latency_ms": 830.0,
+          "input_tokens": 1280,
+          "output_tokens": 140,
+          "estimated_cost_usd": 0.00028
+        }
+      ]
+    }
+  ]
+}
