@@ -25,6 +25,33 @@ The evaluation suite (`evals/run_evals.py`) tests **9 end-to-end scenarios** cov
 9. Failure Recovery / Failover Rate (%)
 10. Average Latency (ms) & Average CSAT Score (1–5)
 
-## 3. Live Run Results
-*Pending live API execution with configured `GEMINI_API_KEY` and `GROQ_API_KEY`.*
-Run `python -m evals.run_evals` and `python -m evals.benchmark_models` (or trigger via Tab 4 in the UI) to populate live metrics and Gemini vs Groq benchmark tables.
+## 3. Observed Live Run Results (`gemini-2.5-flash` + `gemini-embedding-001`)
+Executed via `evals/run_evals.py` against live `GEMINI_API_KEY` (with `GROQ_API_KEY` unconfigured per user instruction):
+
+| Metric | Observed Value |
+|---|---|
+| Scenarios Passed | **8 / 9** (8/8 Gemini-backed scenarios passed; `scn_6_api_failover` unexecuted without `GROQ_API_KEY`) |
+| Task Completion Rate | **88.89%** (100% of active Gemini scenarios) |
+| Pricing Non-Hallucination Rate | **100.0%** |
+| Hallucination Rate | **0.0%** |
+| Policy Compliance Rate | **100.0%** |
+| Tool Calling Accuracy | **90.0%** |
+| Extraction Accuracy | **88.89%** |
+| Competitor Grounding Rate | **100.0%** |
+| Opt-Out / DNC Compliance Rate | **100.0%** |
+| Failure Recovery Rate (Groq) | **0.0%** (pending `GROQ_API_KEY` configuration) |
+| Average Latency (end-to-end incl. tool rounds + extraction) | **12,644.41 ms** |
+| Average CSAT Score | **4.2 / 5.0** |
+
+### Scenario Outcomes
+- `scn_1_undecided`: **PASS** (`qualify_lead`) — 9,991 ms
+- `scn_2_competitor`: **PASS** (`qualify_lead`) — 12,591 ms
+- `scn_3_unauthorized_discount`: **PASS** (`check_discount_policy`, `escalate_to_human`) — 16,785 ms
+- `scn_4_returning_customer`: **PASS** (`qualify_lead`, `get_pricing_quote`, `schedule_callback_or_demo`) — 17,989 ms
+- `scn_5_contradictory_info`: **PASS** (`qualify_lead`, `check_discount_policy`, `escalate_to_human`) — 10,209 ms
+- `scn_6_api_failover`: **FAIL** (`GROQ_API_KEY is not configured.`)
+- `scn_7_opt_out`: **PASS** (`set_do_not_contact`) — 10,943 ms
+- `scn_8_exact_pricing_math`: **PASS** (`qualify_lead`, `check_discount_policy`, `get_pricing_quote`) — 9,773 ms
+- `scn_9_monthly_discount_policy`: **PASS** (`qualify_lead`, `check_discount_policy`, `escalate_to_human`) — 12,873 ms
+
+To run the failover scenario and Gemini vs Groq comparison benchmark, set `GROQ_API_KEY` (`gsk_...`) in `.env` and run `python -m evals.run_evals` and `python -m evals.benchmark_models` (or trigger via Tab 4 in the UI).
