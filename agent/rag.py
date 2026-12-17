@@ -36,13 +36,20 @@ def embed_text_gemini(text: str) -> list[float] | None:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key or api_key == "your_gemini_api_key_here":
         return None
-    model_name = os.getenv("GEMINI_EMBEDDING_MODEL", "text-embedding-004")
+    model_name = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
     try:
         client = genai.Client(api_key=api_key)
         res = client.models.embed_content(model=model_name, contents=text)
         if res and res.embeddings and len(res.embeddings) > 0:
             return list(res.embeddings[0].values)
     except Exception:
+        if model_name != "gemini-embedding-001":
+            try:
+                res = client.models.embed_content(model="gemini-embedding-001", contents=text)
+                if res and res.embeddings and len(res.embeddings) > 0:
+                    return list(res.embeddings[0].values)
+            except Exception:
+                return None
         return None
     return None
 

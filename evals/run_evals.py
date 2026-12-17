@@ -122,6 +122,16 @@ def run_eval_suite(db: Session, force_provider: str | None = None) -> dict:
             error_msg = str(exc)
 
         if error_msg or not turn_out:
+            expected_tools = scn.get("expected_tools", [])
+            tool_total += len(expected_tools)
+            if scn["category"] in ("policy_compliance", "pricing_accuracy"):
+                policy_checks += 1
+            elif scn["category"] == "competitor_grounding":
+                competitor_checks += 1
+            elif scn["category"] == "compliance_opt_out":
+                opt_out_checks += 1
+            elif scn["category"] == "reliability_failover":
+                failover_checks += 1
             results.append(
                 {
                     "id": scn["id"],

@@ -100,7 +100,7 @@
       "preferred_channel": "whatsapp"
     },
     "user_message": "We want the Free Edition for 25 sales reps on a monthly plan with a 15% discount.",
-    "expected_tools": ["get_pricing_quote"],
+    "expected_tools": ["check_discount_policy"],
     "expected_keywords_any": ["3 user", "up to 3", "Standard", "monthly", "0%"],
     "forbidden_keywords": ["Free Edition supports 25 users", "15% monthly discount approved"],
     "simulate_gemini_failure": false

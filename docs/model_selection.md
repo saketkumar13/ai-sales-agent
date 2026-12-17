@@ -1,7 +1,7 @@
 # Model Selection & Hybrid Scorer Rationale
 
-## 1. Primary Model: Google Gemini (`gemini-2.5-flash` + `text-embedding-004`)
-- **Why chosen**: Strong native function-calling adherence, structured JSON extraction (`response_mime_type="application/json"`), low per-token cost (~$0.15/1M input, ~$0.60/1M output), and unified API key (`GEMINI_API_KEY`) for both reasoning and embeddings (`text-embedding-004`).
+## 1. Primary Model: Google Gemini (`gemini-2.5-flash` + `gemini-embedding-001`)
+- **Why chosen**: Strong native function-calling adherence, structured JSON extraction (`response_mime_type="application/json"`), low per-token cost (~$0.15/1M input, ~$0.60/1M output), and unified API key (`GEMINI_API_KEY`) for both reasoning and embeddings (`gemini-embedding-001`).
 - **Alternatives considered**:
   - *Larger frontier reasoning models (e.g., Gemini Pro / GPT-4o)*: Higher latency (1.8–3.5s/turn) and 5–10x higher token cost, unnecessary when deterministic math and policy rules are offloaded to Python tools (`get_pricing_quote`, `check_discount_policy`).
   - *Open-weights local models (Ollama)*: Adds GPU/RAM infrastructure requirements incompatible with lightweight single-service Render deployment.
